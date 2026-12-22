@@ -1,6 +1,4 @@
-// Returns arr.length
 function arrayLength(arr) {
-  return 0;
+  return arr.length;
 }
-
 module.exports = { arrayLength };
