@@ -1,4 +1,4 @@
 // Returns minutes * 60
 int minutesToSeconds(int minutes) {
-    return minutes + 60;
+    return minutes * 60;
 }

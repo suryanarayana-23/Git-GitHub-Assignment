@@ -1,6 +1,6 @@
 // Returns text in lowercase
 function whisper(text) {
-  return text.toUpperCase();
+  return text.toLowerCase();
 }
 
 module.exports = { whisper };

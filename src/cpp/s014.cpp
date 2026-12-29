@@ -1,4 +1,4 @@
 // Returns n * n
 int square(int n) {
-    return n + n;
+    return n * n;
 }

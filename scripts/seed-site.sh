@@ -75,8 +75,10 @@ done
   #class > li.open { background: transparent; border-style: dashed; color: var(--muted); font-weight: 400; }
   #class > li.open::after { content: "open"; color: var(--muted); }
   #class > li.open:hover { border-color: var(--line); transform: none; }
+  #class > li.late::after { content: "late submission"; color: var(--amber); }
   #class > li:target { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
   #class > li:target::after { content: "you"; color: var(--amber); }
+  #class > li.late:target::after { content: "you · late submission"; }
   #class > li[hidden] { display: none; }
 
   /* how to join */
@@ -117,6 +119,25 @@ HTML
 </main>
 <script>
   const items = [...document.querySelectorAll('#class > li')];
+  // already on the page on 2026-12-28; any name merged after that is tagged late.
+  // To excuse someone, add their username here.
+  const onTime = new Set(`
+    codexanni anshs18 mdtauqeer2612 dheerajvarma143 kohanapamulapati aryamankumarbhaskar chaitanyabilla07-coder
+    devi-srivalli bhavitbansal pranavkumar25gt-creator yugandhar3291 nakulgehlod07-lgtm djas712 kandiyalabhinav
+    marumanikanth vaishnavbharath52-eng nithin-teja-0501 rima200512 NitinMishra2409 kritika2211 balajinagaruru
+    barsha030710 Instigo5483 ayushgupta-08 pranavdivvela-cmd sanjana-m-dot rishabhvk28 jyothibudati22
+    katyayani98 ikshurs varunguttha nishantmaan27 mammar-ai ujwal-pixel shrishti6767 bhavesh-glitch-hub
+    mohammadalthaf811 msuryaprabha1979-crypto yashvardhan-star Renu18006 naveenmarkapuri5-tech vedangagrawal-ux
+    ayushkr1920 iamadi071 VedikaMahesh gunv-coder305 Aditya09-Kumar bharghav1010 rvitkna tanmayysinghh i4msr
+    kartik2084-k gnanavi47 b-vishnupreethamreddy prithviraj2204 hariharsamayamanthula Harshpreet-del rukaiya702
+    divyansh1575 ashwinkr528-byte shridhanya-215 sandeep-sai1502 shreshtithajanagam-eng prishakala1804-cpu
+    jatinsharma2105 rocus24 ik00400 beethoven355 atharvansingh anmolshah-1234 maitra09 yuvraj-singh-negi
+    afreenshahanaj2026 07rupam shravani2729 Parastomar1712 gargeya-dev syedmohammedali1178-ux jaijaiswal-ctrl
+    jay231217sin-arch vamrya czubekx navu1002 krushnpatel26 ratheediksha1-create akhandpratapyadav320-dotcom
+    utkarsht1 ru-th-ux jaisharma1818 Keerthireddyy09 livingstun180-svg vansh-pathak-24 vanshgarg1403 gaganmakam
+    rishav1singh ULohith27 harshaaaaa2008-glitch yaswanth-wq prometheusunderneath-ctrl reshmadreshmad651-crypto
+    s0ulreaper07 aniktiwariat-commits xdarkphoneix sohail6717 kookiemochi29
+  `.trim().split(/\s+/));
   // each line is "NNN Name"; split it into a small number tag and the name (textContent, so no HTML gets in)
   items.forEach(li => {
     const [, num, name] = li.textContent.trim().match(/^(\d{3})\s*(.*)$/) || [, '', li.textContent.trim()];
@@ -124,6 +145,7 @@ HTML
     li.textContent = name || 'waiting for a PR';
     li.prepend(tag);
     li.classList.toggle('open', !name);
+    li.classList.toggle('late', !!name && !onTime.has(name));
   });
   const filled = items.filter(li => !li.classList.contains('open'));
   document.getElementById('count').innerHTML = filled.length + ' <small>/ ' + items.length + ' merged</small>';
